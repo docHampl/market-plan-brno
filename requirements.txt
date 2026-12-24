@@ -1,0 +1,8 @@
+holidays>=0.60
+matplotlib>=3.9
+numpy>=2.0
+pandas>=2.2
+pytest>=8.0
+requests>=2.32
+scikit-learn>=1.5
+streamlit>=1.50
