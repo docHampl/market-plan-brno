@@ -61,7 +61,10 @@ def load_pedestrians(folder=config.RAW_DIR):
     pedestrians = pd.Series(count.values, index=time, name="pedestrians").dropna()
     pedestrians = pedestrians[pedestrians.index.notna() & (pedestrians >= 0)]
 
-    # Při přechodu na zimní čas existuje hodina 2:00 dvakrát. Necháme první.
+    # Stejná hodina může být v datech dvakrát: při přechodu na zimní čas, nebo když
+    # ji má oficiální soubor i doplněk z dashboardu. Necháme první výskyt. Soubory
+    # jdou podle abecedy, takže namesti_svobody_2026.csv má přednost před doplňkem
+    # namesti_svobody_2026_dashboard.csv.
     pedestrians = pedestrians[~pedestrians.index.duplicated()].sort_index()
     if pedestrians.empty:
         raise DataError("Soubory se načetly, ale neobsahují žádná měření chodců.")

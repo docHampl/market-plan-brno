@@ -36,6 +36,14 @@ def test_loading_keeps_only_valid_pedestrians(tmp_path):
     assert pd.Timestamp("2026-01-01 12:00") not in pedestrians.index
 
 
+def test_official_file_wins_over_dashboard(tmp_path):
+    write_measurements(tmp_path, "namesti_svobody,1852,pohyb,2026-01-01 10:00,chodci,120\n")
+    (tmp_path / "namesti_svobody_2026_dashboard.csv").write_text(
+        "cas,rada,pocet\n2026-01-01 10:00,chodci,999\n2026-01-01 11:00,chodci,130\n"
+    )
+    assert load_data.load_pedestrians(tmp_path).tolist() == [120, 130]
+
+
 def test_missing_files_give_clear_message(tmp_path):
     with pytest.raises(load_data.DataError, match="README"):
         load_data.load_pedestrians(tmp_path)

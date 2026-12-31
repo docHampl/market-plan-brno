@@ -63,21 +63,21 @@ data se zpožděním.
 
 | Model | Chyba za hodinu (MAE) | Chyba za den |
 |---|---:|---:|
-| historický průměr | 454 | 21,8 % |
-| lineární regrese | 427 | 17,9 % |
-| stromy bez počasí | 346 | 15,5 % |
-| **stromy s předpovědí počasí 1 den předem** | **303** | **11,7 %** |
-| stromy s předpovědí počasí 7 dní předem | 334 | 13,6 % |
+| historický průměr | 466 | 22,4 % |
+| lineární regrese | 429 | 17,8 % |
+| stromy bez počasí | 350 | 15,5 % |
+| **stromy s předpovědí počasí 1 den předem** | **307** | **11,7 %** |
+| stromy s předpovědí počasí 7 dní předem | 338 | 13,6 % |
 
-Co to znamená v korunách (618 dní, konverze 1 %, útrata 85 Kč, suroviny 30 Kč, 3 500 Kč
+Co to znamená v korunách (636 dní, konverze 1 %, útrata 85 Kč, suroviny 30 Kč, 3 500 Kč
 na den a 500 Kč na hodinu):
 
 | Pravidlo | Zisk na den | Ztrátových dní |
 |---|---:|---:|
-| vždy 9–18 | 2 361 Kč | 119 |
-| vždy 10–21 (nejlepší stálá doba podle roku 2024) | 3 327 Kč | 112 |
-| **podle aplikace** | **3 689 Kč** | **33** |
-| dokonalá předpověď | 3 892 Kč | 0 |
+| vždy 9–18 | 2 467 Kč | 121 |
+| vždy 10–21 (nejlepší stálá doba podle roku 2024) | 3 467 Kč | 113 |
+| **podle aplikace** | **3 827 Kč** | **34** |
+| dokonalá předpověď | 4 035 Kč | 0 |
 
 ## Omezení
 
@@ -91,7 +91,9 @@ na den a 500 Kč na hodinu):
   vycházel z prosincové úrovně. V lednu 2026 už byl průměrně jen 3 % nad skutečností.
 - **Rozpětí scénářů je spíš úzké.** Osmdesátiprocentní rozpětí určené z roku 2025 pokrylo
   v roce 2026 jen asi 70 % dní.
-- **Chybí 10,9 % hodin.** Nejdelší výpadek senzoru trval 33 dní od 1. května 2025.
+- **Štědrý den model přecení.** V roce 2026 čekal přes 21 tisíc průchodů, přišlo jich
+  asi 10 tisíc. Zkrácenou otevírací dobu obchodů nezná.
+- **Chybí 10,7 % hodin.** Nejdelší výpadek senzoru trval 33 dní od 1. května 2025.
 
 ## Struktura
 
@@ -117,5 +119,11 @@ market-plan-brno/
 ## Zdroje dat
 
 - Chodci: [data.Brno, Brněnské dopravní senzory](https://data.brno.cz/pages/dopravniscitace),
-  senzor 1852. Soubory `namesti_svobody_*.csv` jsou v původní podobě.
+  senzor 1852. Soubory `namesti_svobody_2024.csv` až `2026.csv` jsou v původní podobě
+  a končí 13. 12. 2026 ve 20 hodin.
+- Chodci od 13. do 30. 12. 2026: [veřejný dashboard města](https://portal.visioncraft.cz/dev/apps/dashboard/8sSDMket9TzpnIxVDg/svobodak)
+  pro stejný senzor, soubor `namesti_svobody_2026_dashboard.csv`. Dashboard má časy v UTC,
+  proto jsou převedené na místní čas. Ze 68 hodin, které jsou v obou zdrojích, jich 67 sedí
+  přesně a jedna se liší o jediný průchod. Jakmile město vydá novější balíček, dostanou
+  jeho čísla přednost.
 - Počasí a archiv předpovědí: [Open-Meteo](https://open-meteo.com/), licence CC BY 4.0.
