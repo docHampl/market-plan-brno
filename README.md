@@ -116,6 +116,16 @@ market-plan-brno/
 └── tests/                  testy
 ```
 
+## Autoři
+
+- Matěj Hampl
+- Filip Jančo
+- Roman Mičko
+- Vojtěch Šabatka
+
+Týmový projekt do předmětu Analýza dat a modelování v Pythonu, zimní semestr 2026/2027,
+Provozně ekonomická fakulta Mendelovy univerzity v Brně.
+
 ## Zdroje dat
 
 - Chodci: [data.Brno, Brněnské dopravní senzory](https://data.brno.cz/pages/dopravniscitace),
